@@ -1,15 +1,15 @@
 ---
-name: ad-launch-checker
-description: Checks a paid ad test before money is spent. Clicks through the ad link in a real browser, tests consent and signup tracking, reviews the plan, and gives a go or no-go with evidence and engineering tickets. Use when someone is about to launch an ad campaign, a new channel or a landing page test, or asks whether tracking is working.
+name: pre-launch-tracking-checker
+description: Clicks an ad link in a real browser and tests everything that happens next, before money is spent. Checks campaign tags, cookie consent, signup tracking and the test plan, and gives a go or no-go with evidence and engineering tickets. Use when someone is about to launch an ad campaign, a new channel or a landing page test, or asks whether tracking is working.
 ---
 
-# Ad launch checker
+# Pre-launch tracking checker
 
 The script decides the verdict. You write the brief, run it, and explain the result. Never change a NO-GO to a GO, and never report an event count that isn't in `report.json`.
 
 ## 1. Collect the brief
 
-Copy `examples/clean.json` and fill it in with the user. Ask only for what you can't find yourself.
+Copy `examples/template.json` and fill it in. The README has a table of every field. Work through it with the user. Ask only for what you can't find yourself.
 
 - **Ad link:** the full link the ad will use, with campaign tags.
 - **Country, channel, budget and currency.**

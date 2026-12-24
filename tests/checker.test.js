@@ -1,6 +1,7 @@
 const { describe, test, before, after } = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
+const http = require('http');
 const os = require('os');
 const path = require('path');
 const { run } = require('../scripts/check');
@@ -64,6 +65,26 @@ test('never fills in a form on a host the brief does not name', async () => {
   const r = await check('clean', { signup: { ...clean.signup, allowed_hosts: ['staging.example.com'] } });
   assert.equal(r.verdict, 'NOT TESTED');
   assert.ok(r.runs.every((x) => !x.signupDone && !x.events.some((e) => e.phase === 'signup')));
+});
+
+test('stops when signup moves to a host the brief does not name', async () => {
+  const banner = '<button id="accept">Yes</button><button id="reject">No</button>';
+  let submitted = false;
+  const server = http.createServer((req, res) => {
+    submitted ||= req.url.startsWith('/submitted');
+    res.setHeader('content-type', 'text/html');
+    res.end(req.url.startsWith('/join')
+      ? '<form action="/submitted"><input id="email" name="email"><button>Go</button></form>'
+      : `${banner}<a id="next" href="http://127.0.0.1:${server.address().port}/join">Join</a>`);
+  });
+  await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+  const brief = { ...structuredClone(clean), ad_url: `http://localhost:${server.address().port}/` };
+  brief.signup.steps = [{ click: '#next' }, { wait_for: '#email' }, { fill: '#email', value: 'a@example.com' }, { click: 'form button' }];
+  const r = await run(brief, fs.mkdtempSync(path.join(os.tmpdir(), 'launch-')));
+  server.close();
+  assert.equal(r.verdict, 'NOT TESTED');
+  assert.match(r.runs[0].errors[0], /127\.0\.0\.1 is not in signup\.allowed_hosts/);
+  assert.equal(submitted, false);
 });
 
 test('plan rules', () => {

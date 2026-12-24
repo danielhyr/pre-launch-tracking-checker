@@ -1,0 +1,61 @@
+{
+  "name": "Channel and country of this test",
+  "channel": "Meta",
+  "country": "DE",
+  "ad_url": "https://staging.example.com/join?utm_source=meta&utm_medium=paid&utm_campaign=my_campaign",
+  "required_params": [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign"
+  ],
+  "budget": {
+    "amount": 0,
+    "currency": "EUR"
+  },
+  "goal": {
+    "event": "",
+    "is_business_outcome": false,
+    "expected_cost": 0,
+    "minimum_results": 50
+  },
+  "stop_rule": {
+    "stop_above_cost": 0,
+    "scale_below_cost": 0,
+    "decide_on": ""
+  },
+  "compliance_signoff": "",
+  "consent": {
+    "accept": "#accept-button",
+    "reject": "#reject-button"
+  },
+  "required_text": [],
+  "signup": {
+    "allowed_hosts": [],
+    "steps": [
+      {
+        "fill": "#email",
+        "value": "tracking-check+{{unique}}@example.com"
+      },
+      {
+        "click": "#signup-button"
+      },
+      {
+        "wait_for": "#next-step"
+      }
+    ],
+    "success": "#welcome-message"
+  },
+  "custom_trackers": [],
+  "expected_events": [
+    {
+      "tracker": "meta",
+      "event": "CompleteRegistration",
+      "needs_event_id": true,
+      "must_include": []
+    },
+    {
+      "tracker": "ga4",
+      "event": "sign_up"
+    }
+  ]
+}

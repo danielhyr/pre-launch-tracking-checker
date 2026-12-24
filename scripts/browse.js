@@ -76,12 +76,14 @@ async function visit(browser, brief, choice, outDir) {
     await shot('after-choice');
 
     if (brief.signup?.allowed_hosts?.length) {
-      // Forms are only filled in on hosts the brief names, wherever the ad link ended up.
-      const host = new URL(page.url()).hostname;
-      if (!brief.signup.allowed_hosts.includes(host)) throw new Error(`Signup skipped: ${host} is not in signup.allowed_hosts`);
       const unique = `${Date.now()}${choice[0]}`;
       signupAt = Date.now();
-      for (const step of brief.signup.steps) await doStep(page, step, unique);
+      for (const step of brief.signup.steps) {
+        // Checked before every step, because signup can move to another host partway through.
+        const host = new URL(page.url()).hostname;
+        if (!brief.signup.allowed_hosts.includes(host)) throw new Error(`Signup stopped: ${host} is not in signup.allowed_hosts`);
+        await doStep(page, step, unique);
+      }
       await page.waitForSelector(brief.signup.success, { timeout: 15000 });
       await settle(page, log);
       await shot('after-signup');

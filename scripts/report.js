@@ -32,7 +32,7 @@ function tickets(brief, result) {
 **Suggested fix:** ${f.fix}
 
 **To reproduce:** open the link in a clean browser profile, ${f.id === 'tracking-after-reject' ? 'reject cookies' : 'accept cookies'}, and complete signup with the network panel open.
-**Done when:** the launch checker passes \`${f.id}\`.
+**Done when:** the checker passes \`${f.id}\`.
 `).join('\n');
 }
 
@@ -51,7 +51,7 @@ function html(brief, result, runs, outDir) {
   const evidence = runs.map((r) => `<h3>Visitor who chose ${esc(r.choice)}</h3>
 <div class="shots">${Object.entries(r.screenshots).map(([n, f]) => `<figure><img src="${embed(f)}" alt="${esc(r.choice)} visit, ${esc(n)}"><figcaption>${esc(n.replace('-', ' '))}</figcaption></figure>`).join('')}</div>
 ${r.events.length ? `<div class="scroll"><table><tr><th>Time</th><th>When</th><th>Tracker</th><th>Event</th><th>Account</th><th>Event ID</th></tr>${r.events.map((e) => `<tr><td>${(e.ms / 1000).toFixed(1)}s</td><td>${phases[e.phase]}</td><td>${esc(e.tracker)}</td><td>${esc(e.event)}</td><td>${esc(e.account)}</td><td>${esc(e.eventId)}</td></tr>`).join('')}</table></div>` : '<p>No tracking events.</p>'}`).join('');
-  return `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Launch check: ${esc(brief.name)}</title>
+  return `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pre-launch tracking check: ${esc(brief.name)}</title>
 <style>
 body{font:16px/1.5 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:32px 20px;color:#1b1f24;background:#fff}
 h1{font-size:22px;margin:0}h2{font-size:18px;margin:36px 0 8px}h3{font-size:16px;margin:0 0 6px}
