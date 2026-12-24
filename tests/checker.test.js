@@ -22,7 +22,7 @@ const check = (bugs, change = {}) => {
 const failed = (r) => r.findings.filter((f) => f.level === 'fail').map((f) => f.id).sort();
 
 // Every visit has its own browser, so four can run at once.
-describe('launch checker', { concurrency: 4 }, () => {
+describe('tracking checker', { concurrency: 4 }, () => {
 test('clean page is GO, with no false alarms', async () => {
   const r = await check('clean');
   assert.deepEqual(failed(r), []);

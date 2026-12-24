@@ -17,7 +17,7 @@ Ad platforms and marketers decide where money goes by counting signups. When the
 | A signup is counted twice | An ad looks twice as good as it is, so it gets more money | Page: the pixel was added twice, or fires on both the button and the thank-you screen |
 | A signup isn't counted | A good ad looks bad and gets cut | Page: the event was renamed or left off a step |
 | The campaign tag is lost | Nobody can tell which ad worked | Ad link: built without the tag. Page: a redirect dropped it |
-| Tracking runs before or after a visitor says no | A privacy problem, not a budget one | Page: the cookie banner isn't connected to the tags |
+| Tracking runs before a visitor chooses, or after they say no | A privacy problem, not a budget one | Page: the cookie banner isn't connected to the tags |
 | The budget is too small, or nobody agreed when to stop | The test ends without an answer | The plan |
 
 The person running the ads often can't change the page's code, so page problems come out as engineering tickets.
@@ -44,7 +44,7 @@ https://www.facebook.com/tr?id=123&ev=CompleteRegistration&eid=abc
 
 `id` is the ad account, `ev` is what happened, and `eid` is a unique ID for that signup. The checker controls the browser, so it sees each message as it's sent and writes down the time, tracker, account, event and ID. You can see the same messages in Chrome under Inspect, then Network.
 
-You tell it what should happen, such as "one `CompleteRegistration` to Meta per signup". Anything else is a finding. In this demo run, `SignUp` reached account A1 twice, at 3.4s and 4.0s:
+You tell it what should happen, such as "one `CompleteRegistration` to Meta per signup". If that event is missing, sent twice, or lacks data you asked for, it's a finding. In this demo run, `SignUp` reached account A1 twice, at 3.4s and 4.0s:
 
 ![Screenshots of each step and a table of every tracking event with its time, tracker, account and ID](docs/evidence.png)
 
