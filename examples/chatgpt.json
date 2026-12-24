@@ -1,0 +1,82 @@
+{
+  "name": "ChatGPT app link, Germany",
+  "channel": "ChatGPT",
+  "country": "DE",
+  "ad_url": "http://localhost:4321/clean/go?utm_source=chatgpt&utm_medium=ai_assistant&utm_campaign=de_first_btc",
+  "budget": {
+    "amount": 12000,
+    "currency": "EUR"
+  },
+  "goal": {
+    "event": "account_funded",
+    "is_business_outcome": true,
+    "expected_cost": 150,
+    "minimum_results": 50
+  },
+  "stop_rule": {
+    "stop_above_cost": 220,
+    "scale_below_cost": 140,
+    "decide_on": "2027-02-15"
+  },
+  "compliance_signoff": "Example Reviewer, 2026-12-20",
+  "consent": {
+    "accept": "#accept",
+    "reject": "#reject"
+  },
+  "required_text": [
+    "Crypto is high risk. You could lose all the money you invest."
+  ],
+  "signup": {
+    "allowed_hosts": ["localhost"],
+    "steps": [
+      {
+        "fill": "#email",
+        "value": "launch-check+{{unique}}@example.com"
+      },
+      {
+        "fill": "#password",
+        "value": "Test-{{unique}}"
+      },
+      {
+        "click": "#signup button"
+      }
+    ],
+    "success": "#welcome:not([hidden])"
+  },
+  "custom_trackers": [
+    {
+      "name": "social",
+      "url_contains": "/px/social",
+      "account_param": "account"
+    },
+    {
+      "name": "analytics",
+      "url_contains": "/px/analytics",
+      "account_param": "account"
+    },
+    {
+      "name": "reddit_demo",
+      "url_contains": "/px/reddit",
+      "account_param": "account"
+    }
+  ],
+  "expected_events": [
+    {
+      "tracker": "social",
+      "event": "SignUp",
+      "needs_event_id": true,
+      "must_include": [
+        "de_first_btc"
+      ]
+    },
+    {
+      "tracker": "analytics",
+      "event": "SignUp"
+    },
+    {
+      "tracker": "reddit_demo",
+      "event": "SignUp"
+    }
+  ],
+  "channel_type": "ai_assistant"
+}
